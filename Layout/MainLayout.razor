@@ -1,0 +1,84 @@
+@inherits LayoutComponentBase
+@inject AuthService AuthService
+@inject NavigationManager NavigationManager
+
+<MudLayout>
+    <MudAppBar Elevation="2" Color="Color.Dark">
+        <MudIconButton Icon="@Icons.Material.Filled.Menu" Color="Color.Inherit" Edge="Edge.Start" OnClick="@ToggleDrawer" />
+        <MudIcon Icon="@Icons.Material.Filled.Restaurant" Class="mr-2" />
+        <MudText Typo="Typo.h6">Restaurant CRM</MudText>
+        <MudSpacer />
+        @if (isAuthenticated)
+        {
+            <MudChip T="string" Color="Color.Primary" Size="Size.Small" Class="mr-2">@username (@role)</MudChip>
+            <MudButton Variant="Variant.Outlined" Color="Color.Error" Size="Size.Small" OnClick="Logout"
+                       StartIcon="@Icons.Material.Filled.Logout">
+                Wyloguj
+            </MudButton>
+        }
+    </MudAppBar>
+
+    <MudDrawer @bind-Open="_drawerOpen" Elevation="1" ClipMode="DrawerClipMode.Always" Variant="DrawerVariant.Responsive">
+        <MudDrawerHeader>
+            <MudText Typo="Typo.h6">Menu</MudText>
+        </MudDrawerHeader>
+        <MudNavMenu>
+            <MudNavLink Href="" Match="NavLinkMatch.All" Icon="@Icons.Material.Filled.Home">Strona główna</MudNavLink>
+            @if (isAuthenticated)
+            {
+                <MudNavLink Href="reservations" Icon="@Icons.Material.Filled.EventNote">Rezerwacje</MudNavLink>
+                @if (role == "Cook" || role == "Admin")
+                {
+                    <MudNavLink Href="logs" Icon="@Icons.Material.Filled.ListAlt">Logi</MudNavLink>
+                }
+                <MudNavLink Href="about" Icon="@Icons.Material.Filled.Info">O aplikacji</MudNavLink>
+            }
+            else
+            {
+                <MudNavLink Href="login" Icon="@Icons.Material.Filled.Login">Logowanie</MudNavLink>
+                <MudNavLink Href="register" Icon="@Icons.Material.Filled.PersonAdd">Rejestracja</MudNavLink>
+            }
+        </MudNavMenu>
+    </MudDrawer>
+
+    <MudMainContent>
+        <MudContainer MaxWidth="MaxWidth.ExtraLarge" Class="py-4">
+            @Body
+        </MudContainer>
+    </MudMainContent>
+</MudLayout>
+
+@code {
+    private bool _drawerOpen = true;
+    private bool isAuthenticated;
+    private string? username;
+    private string? role;
+
+    protected override async Task OnInitializedAsync()
+    {
+        await CheckAuthState();
+        AuthService.OnAuthStateChanged += async () =>
+        {
+            await CheckAuthState();
+            await InvokeAsync(StateHasChanged);
+        };
+    }
+
+    private async Task CheckAuthState()
+    {
+        isAuthenticated = await AuthService.IsAuthenticatedAsync();
+        username = await AuthService.GetUsernameAsync();
+        role = await AuthService.GetRoleAsync();
+    }
+
+    private async Task Logout()
+    {
+        await AuthService.LogoutAsync();
+        NavigationManager.NavigateTo("/");
+    }
+
+    private void ToggleDrawer()
+    {
+        _drawerOpen = !_drawerOpen;
+    }
+}

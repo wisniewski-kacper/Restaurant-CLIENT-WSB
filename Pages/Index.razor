@@ -1,0 +1,82 @@
+@page "/"
+@inject AuthService AuthService
+
+<PageTitle>Restaurant CRM</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Medium">
+    @if (isAuthenticated)
+    {
+        <MudPaper Elevation="4" Class="pa-8 mb-6" Style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); color: white; border-radius: 16px;">
+            <MudText Typo="Typo.h4" Align="Align.Center" Class="mb-2">Witaj, @username!</MudText>
+            <MudText Typo="Typo.body1" Align="Align.Center" Class="mb-4">Jesteś zalogowany jako <b>@role</b></MudText>
+            <MudStack Row="true" Justify="Justify.Center" Spacing="2">
+                <MudButton Href="/reservations" Variant="Variant.Filled" Color="Color.Surface"
+                           StartIcon="@Icons.Material.Filled.EventNote" Size="Size.Large">
+                    Zarządzaj rezerwacjami
+                </MudButton>
+                @if (role == "Cook" || role == "Admin")
+                {
+                    <MudButton Href="/logs" Variant="Variant.Outlined" Color="Color.Inherit"
+                               StartIcon="@Icons.Material.Filled.ListAlt" Size="Size.Large">
+                        Przeglądaj logi
+                    </MudButton>
+                }
+            </MudStack>
+        </MudPaper>
+    }
+    else
+    {
+        <MudPaper Elevation="4" Class="pa-8 mb-6" Style="background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%); color: white; border-radius: 16px;">
+            <MudText Typo="Typo.h3" Align="Align.Center" Class="mb-2">Restaurant CRM</MudText>
+            <MudText Typo="Typo.body1" Align="Align.Center" Class="mb-4">System zarządzania rezerwacjami restauracji</MudText>
+            <MudStack Row="true" Justify="Justify.Center" Spacing="2">
+                <MudButton Href="/login" Variant="Variant.Filled" Color="Color.Surface" Size="Size.Large">
+                    Zaloguj się
+                </MudButton>
+                <MudButton Href="/register" Variant="Variant.Outlined" Color="Color.Inherit" Size="Size.Large">
+                    Utwórz konto
+                </MudButton>
+            </MudStack>
+        </MudPaper>
+    }
+
+    <MudCard Elevation="2">
+        <MudCardHeader>
+            <CardHeaderContent>
+                <MudText Typo="Typo.h6">
+                    <MudIcon Icon="@Icons.Material.Filled.AutoAwesome" Class="mr-2" />
+                    Funkcje systemu
+                </MudText>
+            </CardHeaderContent>
+        </MudCardHeader>
+        <MudCardContent>
+            <MudList T="string">
+                <MudListItem Icon="@Icons.Material.Filled.Check" IconColor="Color.Success">
+                    Rejestracja i logowanie użytkowników z autoryzacją JWT
+                </MudListItem>
+                <MudListItem Icon="@Icons.Material.Filled.Check" IconColor="Color.Success">
+                    Pełne zarządzanie rezerwacjami (tworzenie, edycja, usuwanie)
+                </MudListItem>
+                <MudListItem Icon="@Icons.Material.Filled.Check" IconColor="Color.Success">
+                    Podgląd logów systemowych dla uprawnionych użytkowników
+                </MudListItem>
+                <MudListItem Icon="@Icons.Material.Filled.Check" IconColor="Color.Success">
+                    Architektura mikroserwisowa z API Gateway
+                </MudListItem>
+            </MudList>
+        </MudCardContent>
+    </MudCard>
+</MudContainer>
+
+@code {
+    private bool isAuthenticated;
+    private string? username;
+    private string? role;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isAuthenticated = await AuthService.IsAuthenticatedAsync();
+        username = await AuthService.GetUsernameAsync();
+        role = await AuthService.GetRoleAsync();
+    }
+}

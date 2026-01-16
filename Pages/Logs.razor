@@ -1,0 +1,112 @@
+@page "/logs"
+@inject ApiService ApiService
+@inject AuthService AuthService
+
+<PageTitle>Logi systemowe</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge">
+    <MudPaper Elevation="2" Class="pa-4">
+        <MudText Typo="Typo.h5" Class="mb-4">
+            <MudIcon Icon="@Icons.Material.Filled.ListAlt" Class="mr-2" />
+            Logi systemowe
+        </MudText>
+
+        @if (!isAuthenticated)
+        {
+            <MudAlert Severity="Severity.Warning">Musisz być zalogowany, aby zobaczyć logi.</MudAlert>
+        }
+        else if (role != "Cook" && role != "Admin")
+        {
+            <MudAlert Severity="Severity.Warning">Brak uprawnień. Wymagana rola: Cook lub Admin.</MudAlert>
+        }
+        else
+        {
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <MudAlert Severity="Severity.Error" Class="mb-4">@errorMessage</MudAlert>
+            }
+
+            <MudButton Variant="Variant.Outlined" Color="Color.Primary" OnClick="LoadLogs" Class="mb-4"
+                       StartIcon="@Icons.Material.Filled.Refresh">
+                Odśwież
+            </MudButton>
+
+            @if (isLoading)
+            {
+                <MudProgressLinear Color="Color.Primary" Indeterminate="true" />
+            }
+            else if (logs.Count == 0)
+            {
+                <MudAlert Severity="Severity.Info">Brak logów do wyświetlenia.</MudAlert>
+            }
+            else
+            {
+                <MudTable Items="@logs" Hover="true" Striped="true" Elevation="0" Dense="true">
+                    <HeaderContent>
+                        <MudTh>ID</MudTh>
+                        <MudTh>Czas</MudTh>
+                        <MudTh>Kategoria</MudTh>
+                        <MudTh>Użytkownik</MudTh>
+                        <MudTh>Wiadomość</MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd DataLabel="ID">@context.Id</MudTd>
+                        <MudTd DataLabel="Czas">@context.Timestamp.ToString("yyyy-MM-dd HH:mm:ss")</MudTd>
+                        <MudTd DataLabel="Kategoria">
+                            <MudChip T="string" Size="Size.Small" Color="@GetCategoryColor(context.Category)">
+                                @context.Category
+                            </MudChip>
+                        </MudTd>
+                        <MudTd DataLabel="Użytkownik">@context.Username</MudTd>
+                        <MudTd DataLabel="Wiadomość">@context.Message</MudTd>
+                    </RowTemplate>
+                </MudTable>
+            }
+        }
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private List<LogEntry> logs = new();
+    private bool isLoading;
+    private bool isAuthenticated;
+    private string? role;
+    private string? errorMessage;
+
+    protected override async Task OnInitializedAsync()
+    {
+        isAuthenticated = await AuthService.IsAuthenticatedAsync();
+        role = await AuthService.GetRoleAsync();
+
+        if (isAuthenticated && (role == "Cook" || role == "Admin"))
+        {
+            await LoadLogs();
+        }
+    }
+
+    private async Task LoadLogs()
+    {
+        isLoading = true;
+        errorMessage = null;
+
+        try
+        {
+            logs = await ApiService.GetLogsAsync();
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Błąd ładowania logów: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private Color GetCategoryColor(string category) => category.ToLower() switch
+    {
+        "auth" => Color.Primary,
+        "crud" => Color.Success,
+        _ => Color.Default
+    };
+}

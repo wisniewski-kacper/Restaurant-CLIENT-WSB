@@ -1,0 +1,113 @@
+@page "/about"
+
+<PageTitle>O aplikacji</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Large">
+    <MudPaper Elevation="2" Class="pa-6">
+        <MudText Typo="Typo.h4" Align="Align.Center" Class="mb-6">O aplikacji Restaurant CRM</MudText>
+
+        <MudExpansionPanels MultiExpansion="true">
+            <MudExpansionPanel Text="Opis systemu" Expanded="true">
+                <MudText Typo="Typo.body1">
+                    Restaurant CRM to system mikroserwisowy stworzony w technologii .NET 8.
+                    Składa się z trzech niezależnych mikroserwisów komunikujących się przez API Gateway.
+                </MudText>
+            </MudExpansionPanel>
+
+            <MudExpansionPanel Text="Architektura">
+                <MudPaper Elevation="0" Class="pa-4" Style="background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); color: #a5f3fc; border-radius: 8px; overflow-x: auto;">
+                    <pre style="font-family: 'Consolas', 'Monaco', monospace; font-size: 0.7rem; line-height: 1.5; margin: 0;">
++------------------------------------------------------------------+
+|                         KLIENT                                    |
+|                   (Blazor WebAssembly)                           |
+|                    http://localhost:5173                         |
++-------------------------------+----------------------------------+
+                                |
+                                v
++------------------------------------------------------------------+
+|                      API GATEWAY                                  |
+|                    (YARP Reverse Proxy)                          |
+|                    http://localhost:8080                         |
+|                                                                   |
+|  /auth/*  -> Auth Service                                        |
+|  /api/*   -> Core Service (CRUD)                                 |
+|  /logs/*  -> Logs Service                                        |
++----------+-------------------+-------------------+---------------+
+           |                   |                   |
+           v                   v                   v
++----------------+  +----------------+  +----------------+
+|  AUTH SERVICE  |  |  CORE SERVICE  |  |  LOGS SERVICE  |
+|   (port 8081)  |  |   (port 8082)  |  |   (port 8083)  |
++----------------+  +----------------+  +----------------+
+                    </pre>
+                </MudPaper>
+            </MudExpansionPanel>
+
+            <MudExpansionPanel Text="Technologie">
+                <MudList T="string" Dense="true">
+                    <MudListItem Icon="@Icons.Material.Filled.Code"><b>Backend:</b> ASP.NET Core 8.0</MudListItem>
+                    <MudListItem Icon="@Icons.Material.Filled.Web"><b>Frontend:</b> Blazor WebAssembly + MudBlazor</MudListItem>
+                    <MudListItem Icon="@Icons.Material.Filled.Router"><b>API Gateway:</b> YARP Reverse Proxy</MudListItem>
+                    <MudListItem Icon="@Icons.Material.Filled.Storage"><b>Bazy danych:</b> MySQL 8.0</MudListItem>
+                    <MudListItem Icon="@Icons.Material.Filled.DataObject"><b>ORM:</b> Entity Framework Core 8.0</MudListItem>
+                    <MudListItem Icon="@Icons.Material.Filled.Security"><b>Autoryzacja:</b> JWT (JSON Web Tokens)</MudListItem>
+                    <MudListItem Icon="@Icons.Material.Filled.ViewInAr"><b>Konteneryzacja:</b> Docker + Docker Compose</MudListItem>
+                </MudList>
+            </MudExpansionPanel>
+
+            <MudExpansionPanel Text="Mikroserwisy">
+                <MudText Typo="Typo.h6" Class="mb-2">1. Auth Service</MudText>
+                <MudList T="string" Dense="true">
+                    <MudListItem>Rejestracja nowych użytkowników</MudListItem>
+                    <MudListItem>Logowanie z weryfikacją hasła (BCrypt)</MudListItem>
+                    <MudListItem>Generowanie tokenów JWT</MudListItem>
+                    <MudListItem>Własna baza danych użytkowników</MudListItem>
+                </MudList>
+
+                <MudText Typo="Typo.h6" Class="mt-4 mb-2">2. Core Service (CRUD)</MudText>
+                <MudList T="string" Dense="true">
+                    <MudListItem>Pełny CRUD na rezerwacjach</MudListItem>
+                    <MudListItem>GET /api/reservations - lista rezerwacji</MudListItem>
+                    <MudListItem>POST /api/reservations - nowa rezerwacja</MudListItem>
+                    <MudListItem>PUT /api/reservations/{"{id}"} - aktualizacja rezerwacji</MudListItem>
+                    <MudListItem>DELETE /api/reservations/{"{id}"} - usunięcie rezerwacji</MudListItem>
+                </MudList>
+
+                <MudText Typo="Typo.h6" Class="mt-4 mb-2">3. Logs Service</MudText>
+                <MudList T="string" Dense="true">
+                    <MudListItem>Rejestrowanie zdarzeń systemowych</MudListItem>
+                    <MudListItem>Logowanie: rejestracji, logowania, operacji CRUD</MudListItem>
+                    <MudListItem>Odczyt logów (tylko dla roli Cook/Admin)</MudListItem>
+                </MudList>
+            </MudExpansionPanel>
+
+            <MudExpansionPanel Text="Konta testowe">
+                <MudTable Items="@testAccounts" Hover="true" Dense="true" Elevation="0">
+                    <HeaderContent>
+                        <MudTh>Login</MudTh>
+                        <MudTh>Hasło</MudTh>
+                        <MudTh>Rola</MudTh>
+                        <MudTh>Uprawnienia</MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd>@context.Login</MudTd>
+                        <MudTd>@context.Password</MudTd>
+                        <MudTd>@context.Role</MudTd>
+                        <MudTd>@context.Permissions</MudTd>
+                    </RowTemplate>
+                </MudTable>
+            </MudExpansionPanel>
+        </MudExpansionPanels>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private List<TestAccount> testAccounts = new()
+    {
+        new("user", "user123", "User", "CRUD na rezerwacjach"),
+        new("cook", "cook1234", "Cook", "CRUD + podgląd logów"),
+        new("admin", "admin123", "Admin", "Pełne uprawnienia")
+    };
+
+    private record TestAccount(string Login, string Password, string Role, string Permissions);
+}

@@ -1,0 +1,68 @@
+/* Restaurant CRM Client - Minimal Styles */
+/* MudBlazor handles all UI styling */
+
+/* Form validation */
+.valid.modified:not([type=checkbox]) {
+    outline: 1px solid #26b050;
+}
+
+.invalid {
+    outline: 1px solid red;
+}
+
+.validation-message {
+    color: red;
+    font-size: 0.875rem;
+}
+
+/* Blazor error UI */
+#blazor-error-ui {
+    background: lightyellow;
+    bottom: 0;
+    box-shadow: 0 -1px 2px rgba(0, 0, 0, 0.2);
+    display: none;
+    left: 0;
+    padding: 0.6rem 1.25rem 0.7rem 1.25rem;
+    position: fixed;
+    width: 100%;
+    z-index: 1000;
+}
+
+#blazor-error-ui .dismiss {
+    cursor: pointer;
+    position: absolute;
+    right: 0.75rem;
+    top: 0.5rem;
+}
+
+.blazor-error-boundary {
+    background: url(data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTYiIGhlaWdodD0iNDkiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyIgeG1sbnM6eGxpbms9Imh0dHA6Ly93d3cudzMub3JnLzE5OTkveGxpbmsiIG92ZXJmbG93PSJoaWRkZW4iPjxkZWZzPjxjbGlwUGF0aCBpZD0iY2xpcDAiPjxyZWN0IHg9IjIzNSIgeT0iNTEiIHdpZHRoPSI1NiIgaGVpZ2h0PSI0OSIvPjwvY2xpcFBhdGg+PC9kZWZzPjxnIGNsaXAtcGF0aD0idXJsKCNjbGlwMCkiIHRyYW5zZm9ybT0idHJhbnNsYXRlKC0yMzUgLTUxKSI+PHBhdGggZD0iTTI2My41MDYgNTFDMjY0LjcxNyA1MSAyNjUuODEzIDUxLjQ4MzcgMjY2LjYwNiA1Mi4yNjU4TDI2Ny4wNTIgNTIuNzk4NyAyNjcuNTM5IDUzLjYyODMgMjkwLjg4NSA5Mi4xODMxIDI5MS4zMDUgOTIuNzk1IDI5MS44NzcgOTMuNTAwOCAyOTIuMjM3IDk0LjMxNjQgMjkyLjI3NyA5NC42MzA4QzI5Mi4yNzcgOTQuODQxMyAyOTIuMjY4IDk1LjA1MjEgMjkyLjI1IDk1LjI2MzVMMjkyLjE3NyA5Ni4wNjMzTDI5MS45ODcgOTYuODMwNSAyOTEuODc0IDk3LjExMTcgMjkxLjE5NiA5OC40MTg2IDI2Ny4wNTIgMTQxLjIwNSAyNjYuNjA2IDE0MS43MzggMjY1LjgxMyAxNDIuNTIgMjY0LjcxNyAxNDMuMDA0IDI2My41MDYgMTQzLjAwNCAyNjIuMjk1IDE0My4wMDQgMjYxLjE5OSAxNDIuNTIgMjYwLjQwNiAxNDEuNzM4TDI1OS45NiAxNDEuMjA1IDIzOS4yMDQgOTguNDMzNiAyMzguODU2IDk3LjQ5MTkgMjM4Ljc3NCA5Ny4xMTEyIDIzOC4yNTQgOTUuODU1MSAyMzcuNzU3IDk0LjU0MzkgMjM3LjQ4NCA5My4zMTMgMjM3LjE5NSA5MS45NTk0IDIzNy4xNzYgOTEuNjQyOSAyMzcuMTQ0IDkxLjMyMjZDMjM3LjE0NCA5MS4xMTIxIDIzNy4xNTMgOTAuOTAxMyAyMzcuMTcxIDkwLjY5QzIzNy4xNzcgOTAuNTc0OCAyMzcuMTg0IDkwLjQ1OTcgMjM3LjE5MSA5MC4zNDQ2TDIzNy4xNDQgODkuODQyNCAyMzcuMDQzIDg5LjM0NTEgMjM3LjAzNCA4OS4yNDQ5IDIzNi45MzQgODguNjE1NyAyMzcuMTA3IDg3Ljk4NjggMjM4LjUxNiA4My40NjU0IDIzOS4wNzYgODEuNDI0MSAyMzkuNjcyIDc5LjQyMTggMjQwLjQwNyA3Ni43NDMyIDI0MS4wOTMgNzQuNjU1NSAyNDEuNTgyIDczLjQ5ODEgMjQyLjExNCA3Mi4yNjA3IDI0Mi42NjIgNzAuOTI2NCAyNDMuMTUgNjkuNTkzMSAyNDMuNTEgNjguMjM5OCAyNDMuNzI3IDY2Ljg2NjUgMjQzLjc4OSA2NS40OTMyIDI0My43MjcgNjQuMTg5OSAyNDMuNTEgNjIuODE2NiAyNDMuMTUgNjEuNDYzMyAyNDIuNjYyIDYwLjEzIDI0Mi4xMTQgNTguNzk2NyAyNDEuNTgyIDU3LjU1OTMgMjQxLjA5MyA1Ni40MDE5IDI0MC40MDcgNTQuMzE0MiAyMzkuNjcyIDUyLjYzNTYgMjM5LjA3NiA1MS4xMDc2IDIzOC41MTYgNDkuNTkwOCAyMzcuMTA3IDQ1LjA3MDMgMjM2LjkzNCA0NC40NDE1IDIzNy4wMzQgNDMuODEyNyAyMzcuMTQ0IDQzLjE4MzkgMjM3LjE5MSAzMy42NTAxIDIzNy4xOTEgMzMuNTM1IDIzNy4xNzcgMzMuMzY3MSAyMzcuMTQ0IDMzLjE5OTJDMjM3LjE0NCAzMi45ODg3IDIzNy4xNTMgMzIuNzc3OSAyMzcuMTcxIDMyLjU2NzRMMjM3LjI1NCAzMS4yNTMzIDIzNy40ODQgMjkuNzQzMSAyMzcuNzU3IDI4LjUwMjkgMjM4LjI1NCAyNy4xOTE4IDIzOC43NzQgMjUuOTM1NiAyMzkuMjA0IDI0LjYxMjMgMjU5Ljk2IDQ2LjgzNzQgMjYwLjQwNiA0Ny4zNzA0IDI2MS4xOTkgNDcuNjcxIDI2Mi4yOTUgNDcuNjcxIDI2My41MDYgNDcuNjcxIDI2NC43MTcgNDcuNjcxIDI2NS44MTMgNDcuMzcwNCAyNjYuNjA2IDQ2Ljg0NzRMMjY3LjA1MiA0Ny4zNzA0IDI5MS44NzcgODcuNTM1IDI5MS45ODcgODcuMzE2NCBDMjkyLjI2OCA4Ni42MDAxIDI5Mi4yNzcgODUuODEwNCAyOTIuMjUgODQuOTQ4NCBDMjkyLjIzNyA4NC4yNzkgMjkyLjI3NyA4My45NjQ2IDI5Mi4yNzcgODMuNjUwM0MyOTIuMjc3IDgzLjQzOTggMjkyLjI2OCA4My4yMjkgMjkyLjI1IDgzLjAxODVMMjkxLjg3NyA4MS42OTE2IDI5MC44ODUgNzguMTg1NiAyNjcuNTM5IDUzLjYyODNMMjY3LjA1MiA1Mi43OTg3IDI2Ni42MDYgNTIuMjY1OEMyNjUuODEzIDUxLjQ4MzcgMjY0LjcxNyA1MSAyNjMuNTA2IDUxWiIgZmlsbD0iI0ZGRkZGRiIgZmlsbC1ydWxlPSJldmVub2RkIi8+PC9nPjwvc3ZnPg==) no-repeat 1rem/1.8rem, #b32121;
+    padding: 1rem 1rem 1rem 3.7rem;
+    color: white;
+}
+
+.blazor-error-boundary::after {
+    content: "An error has occurred.";
+}
+
+/* Loading progress indicator */
+.loading-progress {
+    position: relative;
+    display: block;
+    width: 8rem;
+    height: 8rem;
+    margin: 20vh auto 1rem auto;
+}
+
+.loading-progress circle {
+    fill: none;
+    stroke: #6366f1;
+    stroke-width: 0.6rem;
+    transform-origin: 50% 50%;
+    animation: loading-progress-spinner 2s ease-in-out infinite;
+}
+
+@keyframes loading-progress-spinner {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

@@ -1,0 +1,84 @@
+@page "/login"
+@inject AuthService AuthService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Logowanie</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small">
+    <MudCard Elevation="4" Class="mt-8 pa-4">
+        <MudCardContent>
+            <MudText Typo="Typo.h4" Align="Align.Center" Class="mb-6">Logowanie</MudText>
+
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <MudAlert Severity="Severity.Error" Class="mb-4">@errorMessage</MudAlert>
+            }
+
+            <EditForm Model="@loginRequest" OnValidSubmit="HandleLogin">
+                <MudTextField @bind-Value="loginRequest.Username" Label="Nazwa użytkownika"
+                              Variant="Variant.Outlined" FullWidth="true" Required="true" Class="mb-4" />
+
+                <MudTextField @bind-Value="loginRequest.Password" Label="Hasło"
+                              Variant="Variant.Outlined" FullWidth="true" Required="true"
+                              InputType="InputType.Password" Class="mb-4" />
+
+                <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled"
+                           Color="Color.Primary" FullWidth="true" Size="Size.Large" Disabled="@isLoading">
+                    @if (isLoading)
+                    {
+                        <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+                        <span>Logowanie...</span>
+                    }
+                    else
+                    {
+                        <span>Zaloguj się</span>
+                    }
+                </MudButton>
+            </EditForm>
+
+            <MudText Typo="Typo.body2" Align="Align.Center" Class="mt-4">
+                Nie masz konta? <MudLink Href="/register">Zarejestruj się</MudLink>
+            </MudText>
+        </MudCardContent>
+    </MudCard>
+
+    <MudPaper Elevation="0" Class="pa-4 mt-4" Style="background: #f8fafc; border: 1px dashed #e2e8f0; border-radius: 8px;">
+        <MudText Typo="Typo.subtitle2" Color="Color.Secondary" Class="mb-2">KONTA TESTOWE:</MudText>
+        <MudText Typo="Typo.body2"><b>user / user123</b> (rola User)</MudText>
+        <MudText Typo="Typo.body2"><b>cook / cook1234</b> (rola Cook - dostęp do logów)</MudText>
+    </MudPaper>
+</MudContainer>
+
+@code {
+    private LoginRequest loginRequest = new();
+    private string? errorMessage;
+    private bool isLoading;
+
+    private async Task HandleLogin()
+    {
+        isLoading = true;
+        errorMessage = null;
+
+        try
+        {
+            var result = await AuthService.LoginAsync(loginRequest);
+
+            if (result != null)
+            {
+                NavigationManager.NavigateTo("/");
+            }
+            else
+            {
+                errorMessage = "Nieprawidłowa nazwa użytkownika lub hasło";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Błąd: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

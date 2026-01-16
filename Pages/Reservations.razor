@@ -1,0 +1,332 @@
+@page "/reservations"
+@inject ApiService ApiService
+@inject AuthService AuthService
+@inject NavigationManager NavigationManager
+@inject IDialogService DialogService
+
+<PageTitle>Rezerwacje</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.ExtraLarge">
+    <MudPaper Elevation="2" Class="pa-4">
+        <MudText Typo="Typo.h5" Class="mb-4">
+            <MudIcon Icon="@Icons.Material.Filled.EventNote" Class="mr-2" />
+            Zarządzanie rezerwacjami
+        </MudText>
+
+        @if (!isAuthenticated)
+        {
+            <MudAlert Severity="Severity.Warning">Musisz być zalogowany, aby zobaczyć rezerwacje.</MudAlert>
+        }
+        else
+        {
+            @if (!string.IsNullOrEmpty(message))
+            {
+                <MudAlert Severity="@(isError ? Severity.Error : Severity.Success)" Class="mb-4" Variant="Variant.Filled">
+                    @message
+                </MudAlert>
+            }
+
+            <MudStack Row="true" Class="mb-4" Spacing="2">
+                <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="ShowCreateForm"
+                           StartIcon="@Icons.Material.Filled.Add">
+                    Dodaj nową rezerwację
+                </MudButton>
+                <MudButton Variant="Variant.Outlined" Color="Color.Secondary" OnClick="LoadReservations"
+                           StartIcon="@Icons.Material.Filled.Refresh">
+                    Odśwież
+                </MudButton>
+            </MudStack>
+
+            @if (isLoading)
+            {
+                <MudProgressLinear Color="Color.Primary" Indeterminate="true" />
+            }
+            else if (reservations.Count == 0)
+            {
+                <MudAlert Severity="Severity.Info">Brak rezerwacji.</MudAlert>
+            }
+            else
+            {
+                <MudTable Items="@reservations" Hover="true" Striped="true" Elevation="0" Dense="true">
+                    <HeaderContent>
+                        <MudTh>ID</MudTh>
+                        <MudTh>Klient</MudTh>
+                        <MudTh>Data i godzina</MudTh>
+                        <MudTh>Stolik</MudTh>
+                        <MudTh>Goście</MudTh>
+                        <MudTh>Status</MudTh>
+                        <MudTh>Akcje</MudTh>
+                    </HeaderContent>
+                    <RowTemplate>
+                        <MudTd DataLabel="ID">@context.Id</MudTd>
+                        <MudTd DataLabel="Klient">
+                            <MudText Typo="Typo.body2"><b>@context.CustomerName</b></MudText>
+                            <MudText Typo="Typo.caption">@context.CustomerEmail</MudText>
+                        </MudTd>
+                        <MudTd DataLabel="Data">@context.ReservationDate.ToString("yyyy-MM-dd") @context.ReservationTime.ToString(@"hh\:mm")</MudTd>
+                        <MudTd DataLabel="Stolik">@context.TableNumber</MudTd>
+                        <MudTd DataLabel="Goście">@context.NumberOfGuests</MudTd>
+                        <MudTd DataLabel="Status">
+                            <MudChip T="string" Size="Size.Small" Color="@GetStatusColor(context.Status)">@context.Status</MudChip>
+                        </MudTd>
+                        <MudTd DataLabel="Akcje">
+                            <MudButtonGroup Size="Size.Small">
+                                <MudButton Variant="Variant.Filled" Color="Color.Primary" Size="Size.Small"
+                                           OnClick="() => EditReservation(context)">Edytuj</MudButton>
+                                <MudButton Variant="Variant.Filled" Color="Color.Error" Size="Size.Small"
+                                           OnClick="() => DeleteReservation(context.Id)">Usuń</MudButton>
+                            </MudButtonGroup>
+                        </MudTd>
+                    </RowTemplate>
+                </MudTable>
+            }
+        }
+    </MudPaper>
+</MudContainer>
+
+@* Inline Dialog for Create/Edit *@
+<MudDialog @bind-Visible="showForm" Options="dialogOptions">
+    <TitleContent>
+        <MudText Typo="Typo.h6">
+            <MudIcon Icon="@Icons.Material.Filled.EventNote" Class="mr-2" />
+            @(editingReservation?.Id > 0 ? "Edytuj rezerwację" : "Nowa rezerwacja")
+        </MudText>
+    </TitleContent>
+    <DialogContent>
+        @if (editingReservation != null)
+        {
+            <MudGrid>
+                <MudItem xs="12" sm="6">
+                    <MudTextField @bind-Value="editingReservation.CustomerName" Label="Imię i nazwisko"
+                                  Variant="Variant.Outlined" Required="true" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudTextField @bind-Value="editingReservation.CustomerEmail" Label="Email"
+                                  Variant="Variant.Outlined" Required="true" InputType="InputType.Email" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudTextField @bind-Value="editingReservation.CustomerPhone" Label="Telefon"
+                                  Variant="Variant.Outlined" Required="true" InputType="InputType.Telephone" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudNumericField @bind-Value="editingReservation.NumberOfGuests" Label="Liczba gości"
+                                     Variant="Variant.Outlined" Min="1" Max="20" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudDatePicker @bind-Date="reservationDate" Label="Data"
+                                   Variant="Variant.Outlined" DateFormat="yyyy-MM-dd" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudTimePicker @bind-Time="reservationTime" Label="Godzina"
+                                   Variant="Variant.Outlined" />
+                </MudItem>
+                <MudItem xs="12" sm="6">
+                    <MudNumericField @bind-Value="editingReservation.TableNumber" Label="Numer stolika"
+                                     Variant="Variant.Outlined" Min="1" Max="100" />
+                </MudItem>
+                @if (editingReservation.Id > 0)
+                {
+                    <MudItem xs="12" sm="6">
+                        <MudSelect @bind-Value="editingReservation.Status" Label="Status" Variant="Variant.Outlined">
+                            <MudSelectItem Value="@("Pending")">Oczekująca</MudSelectItem>
+                            <MudSelectItem Value="@("Confirmed")">Potwierdzona</MudSelectItem>
+                            <MudSelectItem Value="@("Cancelled")">Anulowana</MudSelectItem>
+                            <MudSelectItem Value="@("Completed")">Zakończona</MudSelectItem>
+                        </MudSelect>
+                    </MudItem>
+                }
+                <MudItem xs="12">
+                    <MudTextField @bind-Value="editingReservation.Notes" Label="Uwagi"
+                                  Variant="Variant.Outlined" Lines="2" />
+                </MudItem>
+            </MudGrid>
+        }
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="CancelEdit">Anuluj</MudButton>
+        <MudButton Variant="Variant.Filled" Color="Color.Primary" OnClick="SaveReservation" Disabled="@isSaving">
+            @if (isSaving)
+            {
+                <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+            }
+            Zapisz
+        </MudButton>
+    </DialogActions>
+</MudDialog>
+
+@code {
+    private List<Reservation> reservations = new();
+    private Reservation? editingReservation;
+    private DateTime? reservationDate;
+    private TimeSpan? reservationTime;
+    private bool showForm;
+    private bool isLoading;
+    private bool isSaving;
+    private bool isAuthenticated;
+    private string? message;
+    private bool isError;
+
+    private DialogOptions dialogOptions = new()
+    {
+        MaxWidth = MaxWidth.Medium,
+        FullWidth = true,
+        CloseButton = true
+    };
+
+    protected override async Task OnInitializedAsync()
+    {
+        isAuthenticated = await AuthService.IsAuthenticatedAsync();
+        if (isAuthenticated)
+        {
+            await LoadReservations();
+        }
+    }
+
+    private async Task LoadReservations()
+    {
+        isLoading = true;
+        try
+        {
+            reservations = await ApiService.GetReservationsAsync();
+        }
+        catch (Exception ex)
+        {
+            message = $"Błąd ładowania: {ex.Message}";
+            isError = true;
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+
+    private void ShowCreateForm()
+    {
+        editingReservation = new Reservation
+        {
+            ReservationDate = DateTime.Today.AddDays(1),
+            NumberOfGuests = 2,
+            TableNumber = 1
+        };
+        reservationDate = editingReservation.ReservationDate;
+        reservationTime = TimeSpan.FromHours(18);
+        showForm = true;
+        message = null;
+    }
+
+    private void EditReservation(Reservation res)
+    {
+        editingReservation = new Reservation
+        {
+            Id = res.Id,
+            CustomerName = res.CustomerName,
+            CustomerEmail = res.CustomerEmail,
+            CustomerPhone = res.CustomerPhone,
+            ReservationDate = res.ReservationDate,
+            ReservationTime = res.ReservationTime,
+            NumberOfGuests = res.NumberOfGuests,
+            TableNumber = res.TableNumber,
+            Notes = res.Notes,
+            Status = res.Status
+        };
+        reservationDate = res.ReservationDate;
+        reservationTime = res.ReservationTime;
+        showForm = true;
+        message = null;
+    }
+
+    private void CancelEdit()
+    {
+        showForm = false;
+        editingReservation = null;
+    }
+
+    private async Task SaveReservation()
+    {
+        if (editingReservation == null) return;
+
+        isSaving = true;
+        message = null;
+
+        try
+        {
+            if (reservationDate.HasValue)
+                editingReservation.ReservationDate = reservationDate.Value;
+            if (reservationTime.HasValue)
+                editingReservation.ReservationTime = reservationTime.Value;
+
+            Reservation? result;
+            if (editingReservation.Id > 0)
+            {
+                result = await ApiService.UpdateReservationAsync(editingReservation);
+                message = result != null ? "Rezerwacja zaktualizowana!" : "Błąd aktualizacji";
+            }
+            else
+            {
+                result = await ApiService.CreateReservationAsync(editingReservation);
+                message = result != null ? "Rezerwacja utworzona!" : "Błąd tworzenia";
+            }
+
+            isError = result == null;
+
+            if (result != null)
+            {
+                showForm = false;
+                await LoadReservations();
+            }
+        }
+        catch (Exception ex)
+        {
+            message = $"Błąd: {ex.Message}";
+            isError = true;
+        }
+        finally
+        {
+            isSaving = false;
+        }
+    }
+
+    private async Task DeleteReservation(int id)
+    {
+        var confirm = await DialogService.ShowMessageBox(
+            "Potwierdź usunięcie",
+            "Czy na pewno chcesz usunąć tę rezerwację?",
+            yesText: "Usuń", cancelText: "Anuluj");
+
+        if (confirm == true)
+        {
+            isLoading = true;
+            message = null;
+
+            try
+            {
+                var success = await ApiService.DeleteReservationAsync(id);
+                message = success ? "Rezerwacja usunięta!" : "Błąd usuwania";
+                isError = !success;
+
+                if (success)
+                {
+                    await LoadReservations();
+                }
+            }
+            catch (Exception ex)
+            {
+                message = $"Błąd: {ex.Message}";
+                isError = true;
+            }
+            finally
+            {
+                isLoading = false;
+            }
+        }
+    }
+
+    private Color GetStatusColor(string status) => status switch
+    {
+        "Pending" => Color.Warning,
+        "Confirmed" => Color.Success,
+        "Cancelled" => Color.Error,
+        "Completed" => Color.Info,
+        _ => Color.Default
+    };
+}

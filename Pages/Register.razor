@@ -1,0 +1,97 @@
+@page "/register"
+@inject AuthService AuthService
+@inject NavigationManager NavigationManager
+
+<PageTitle>Rejestracja</PageTitle>
+
+<MudContainer MaxWidth="MaxWidth.Small">
+    <MudCard Elevation="4" Class="mt-8 pa-4">
+        <MudCardContent>
+            <MudText Typo="Typo.h4" Align="Align.Center" Class="mb-6">Rejestracja</MudText>
+
+            @if (!string.IsNullOrEmpty(errorMessage))
+            {
+                <MudAlert Severity="Severity.Error" Class="mb-4">@errorMessage</MudAlert>
+            }
+
+            @if (!string.IsNullOrEmpty(successMessage))
+            {
+                <MudAlert Severity="Severity.Success" Class="mb-4">@successMessage</MudAlert>
+            }
+
+            <EditForm Model="@registerRequest" OnValidSubmit="HandleRegister">
+                <MudTextField @bind-Value="registerRequest.Username" Label="Nazwa użytkownika"
+                              Variant="Variant.Outlined" FullWidth="true" Required="true" Class="mb-4" />
+
+                <MudTextField @bind-Value="registerRequest.Password" Label="Hasło"
+                              Variant="Variant.Outlined" FullWidth="true" Required="true"
+                              InputType="InputType.Password" Class="mb-4" />
+
+                <MudTextField @bind-Value="registerRequest.ConfirmPassword" Label="Powtórz hasło"
+                              Variant="Variant.Outlined" FullWidth="true" Required="true"
+                              InputType="InputType.Password" Class="mb-4" />
+
+                <MudButton ButtonType="ButtonType.Submit" Variant="Variant.Filled"
+                           Color="Color.Primary" FullWidth="true" Size="Size.Large" Disabled="@isLoading">
+                    @if (isLoading)
+                    {
+                        <MudProgressCircular Size="Size.Small" Indeterminate="true" Class="mr-2" />
+                        <span>Rejestrowanie...</span>
+                    }
+                    else
+                    {
+                        <span>Zarejestruj się</span>
+                    }
+                </MudButton>
+            </EditForm>
+
+            <MudText Typo="Typo.body2" Align="Align.Center" Class="mt-4">
+                Masz już konto? <MudLink Href="/login">Zaloguj się</MudLink>
+            </MudText>
+        </MudCardContent>
+    </MudCard>
+</MudContainer>
+
+@code {
+    private RegisterRequest registerRequest = new();
+    private string? errorMessage;
+    private string? successMessage;
+    private bool isLoading;
+
+    private async Task HandleRegister()
+    {
+        isLoading = true;
+        errorMessage = null;
+        successMessage = null;
+
+        if (registerRequest.Password != registerRequest.ConfirmPassword)
+        {
+            errorMessage = "Hasła nie są identyczne";
+            isLoading = false;
+            return;
+        }
+
+        try
+        {
+            var result = await AuthService.RegisterAsync(registerRequest);
+
+            if (result != null)
+            {
+                successMessage = "Rejestracja zakończona sukcesem!";
+                NavigationManager.NavigateTo("/");
+            }
+            else
+            {
+                errorMessage = "Nie udało się zarejestrować. Użytkownik może już istnieć.";
+            }
+        }
+        catch (Exception ex)
+        {
+            errorMessage = $"Błąd: {ex.Message}";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}

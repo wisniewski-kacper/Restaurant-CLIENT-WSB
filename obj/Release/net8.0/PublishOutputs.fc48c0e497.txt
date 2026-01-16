@@ -1,0 +1,2 @@
+C:\Users\wisni\Desktop\WSB\Przetwarzanie rozproszone\restaurant-crm-client\publish_test\emcc-props.json
+C:\Users\wisni\Desktop\WSB\Przetwarzanie rozproszone\restaurant-crm-client\publish_test\web.config

@@ -1,0 +1,78 @@
+{
+  "mainAssemblyName": "RestaurantCRM.Client",
+  "resources": {
+    "hash": "sha256-xrZYFJ8N0qg97jQL307xUlLW1ZS/h48Cur4pBhBGSRA=",
+    "jsModuleNative": {
+      "dotnet.native.js": "sha256-VdKq87/z5NIxZKmuM+fv38XF+RcEb/bg3jVBwQSfwP4="
+    },
+    "jsModuleRuntime": {
+      "dotnet.runtime.js": "sha256-nam8JTYKjhMKOTg6+FlihYP6JpWPGe3jjM9fiUFWzhY="
+    },
+    "wasmNative": {
+      "dotnet.native.wasm": "sha256-1NJsNYy4gznvjVwzcG5w3Cl50enK1KB/7cKBMY+6jz4="
+    },
+    "icu": {
+      "icudt_CJK.dat": "sha256-SZLtQnRc0JkwqHab0VUVP7T3uBPSeYzxzDnpxPpUnHk=",
+      "icudt_EFIGS.dat": "sha256-8fItetYY8kQ0ww6oxwTLiT3oXlBwHKumbeP2pRF4yTc=",
+      "icudt_no_CJK.dat": "sha256-L7sV7NEYP37/Qr2FPCePo5cJqRgTXRwGHuwF5Q+0Nfs="
+    },
+    "coreAssembly": {},
+    "assembly": {
+      "Blazored.LocalStorage.wasm": "sha256-OaMAAd5n7ORfyur5e3QIyEVKJ76MKIvwbg7/icnnYcU=",
+      "Microsoft.AspNetCore.Components.Forms.wasm": "sha256-hnK6o1qou+/YIa99NCs0MYmkHjz/3vDJ6v1yTTYNC90=",
+      "Microsoft.AspNetCore.Components.wasm": "sha256-vlCSjN54MUOtAtj3eddrbuuWvnDb2Ma51BwknkiNGOg=",
+      "Microsoft.AspNetCore.Components.Web.wasm": "sha256-mHAPPXJRrbMqzO66R6cX8YhBN5XiDIQJBwQ7UMGq/Cs=",
+      "Microsoft.AspNetCore.Components.WebAssembly.wasm": "sha256-dU0heAZ9iNG5FOkijyYAJfFjDdIRB+NH0HG/kiY5LP8=",
+      "Microsoft.Extensions.Configuration.Abstractions.wasm": "sha256-s1R7VNMhH7bhSix+9iDG/nBoBr1IbxaUQAhnz69waSg=",
+      "Microsoft.Extensions.Configuration.Json.wasm": "sha256-3UBRwvCkKtraRUarsIBDS05tA2rRm1leCB6EDfyVjeA=",
+      "Microsoft.Extensions.Configuration.wasm": "sha256-dW14nEOBcwYs47V4WLNm3Ka4iUhM50MBLu9tRAHQoXk=",
+      "Microsoft.Extensions.DependencyInjection.Abstractions.wasm": "sha256-CF/qZZqydKWHRSrWeBtwtqS9EjFiqVQr51H2HYpPsg8=",
+      "Microsoft.Extensions.DependencyInjection.wasm": "sha256-mw/Sy1n9J6R0bUD0GI5MtB/zP+wyzOPiVsOTA/1C4NA=",
+      "Microsoft.Extensions.Localization.Abstractions.wasm": "sha256-/5ZaCGrkM8g/G+tqoNEFEmLzmDxiEIqcbV1C4l4QDDw=",
+      "Microsoft.Extensions.Localization.wasm": "sha256-kMLgnUXyCK3PjWaFVpQGP59lzJkRYIrR9nxlovntXE0=",
+      "Microsoft.Extensions.Logging.Abstractions.wasm": "sha256-PnCwhmylbxf5Mz3hJNta0PCLYmyrX50BGzQEbfxywDk=",
+      "Microsoft.Extensions.Logging.wasm": "sha256-lronxO5RVywLbFhme/ExIuzFePlP8EosZyZteUaMAwE=",
+      "Microsoft.Extensions.Options.wasm": "sha256-cchAFw7i1bV5sLP4di8m2zT/hk9nMqHGh5hmUgXyAtQ=",
+      "Microsoft.Extensions.Primitives.wasm": "sha256-xyqqv0SMCahnrOs+p5QYDHoh/BAYlbNtyjTTpqmRW/g=",
+      "Microsoft.JSInterop.wasm": "sha256-bZHZHAf3BysUI4pGUsThldK3RfwioBZZ6O0CPLwBYjc=",
+      "Microsoft.JSInterop.WebAssembly.wasm": "sha256-Px6z5DU/gBGylV4ob9sdcAVH4KKxpByP7WNTn+lZUro=",
+      "MudBlazor.wasm": "sha256-j3t5gc5yZ9sxNphM0yVFn2QFz/KDwQ5MHe4JMQG+4uI=",
+      "RestaurantCRM.Client.wasm": "sha256-yOBK/dGrhN9MaHh+XX+IYS6R4tlVVOvPSE5eKMHE7jY=",
+      "System.Collections.Concurrent.wasm": "sha256-23+TTPIcnfnCgaFyzthdHXczFGkLXMW+OiofbNFqUck=",
+      "System.Collections.Immutable.wasm": "sha256-F9kEjo8/k+EEFbB4AjZ/E/Sr9AF+zJgYpy5fEdX4AzA=",
+      "System.Collections.wasm": "sha256-gnKytzWi/sFWQSFsQEIC5lpEGiFNxWfaXS474AiZTqM=",
+      "System.ComponentModel.Annotations.wasm": "sha256-7o2dN6rd3d9vb/5kKHmptzNjpzUL7KhUIQuVke+YWU8=",
+      "System.ComponentModel.Primitives.wasm": "sha256-BDI+cYDLcUugL5tKkALvbtPRsl0oRUWCAznvu4l+an0=",
+      "System.ComponentModel.TypeConverter.wasm": "sha256-9m3MXwdoWjnm6MlnigL56VzXWoA+7zTryBYV+I2JHhg=",
+      "System.ComponentModel.wasm": "sha256-7+3+4/TLIEJxo7Gyg/kcvvvLR3fdksG3q6GcmlaiCIw=",
+      "System.Console.wasm": "sha256-caBsqy+M+3RIXX7VWD2r9hT1YTQFlXLwk8DcD6F+ob4=",
+      "System.Diagnostics.DiagnosticSource.wasm": "sha256-jBRQ4WyHO+owYDlCHGPwHSJng8Db32jUEwJhmDsr4qs=",
+      "System.Linq.Expressions.wasm": "sha256-W5RnRXXeMUly9yMWiWwoF3qH6+YlDAvFex2x0j6XzS8=",
+      "System.Linq.wasm": "sha256-80GGws6Z7Pbc52Hi+wYtH6bf4+WaIi0aJmVnczc52Eg=",
+      "System.Memory.wasm": "sha256-oNZLYvCaTmIqMqz/m3EgxypvE6G4Yuy2J9bsURIC5j4=",
+      "System.Net.Http.Json.wasm": "sha256-0/2awGMS34Iki73Y2BhrL4mE29icxOy07k1N0Xj/RcQ=",
+      "System.Net.Http.wasm": "sha256-qjb7VfiEDeMu7ioRFijEkiIoC1I0Efxh/f9IiykS6YM=",
+      "System.Net.Primitives.wasm": "sha256-T2vqVvqgCwYT2qk072KYLAPaDVRtrs8hnWq9qGszRWU=",
+      "System.ObjectModel.wasm": "sha256-/QxUVKqYzpiu/6j++e7q70AMkPUymiJWU5dBe1tB7hw=",
+      "System.Private.CoreLib.wasm": "sha256-P5crujxJ0xEEuRhiZhaPAS3dSAGF+9CYRRsXhP4Ew0k=",
+      "System.Private.Uri.wasm": "sha256-+STirQ/DQRM4av9QrkCmqizuozpI6Np8djAci8a+Etk=",
+      "System.Runtime.InteropServices.JavaScript.wasm": "sha256-InFudsAtlRQGFrnsGqG6HJXeRaN3n05BJ2ZzPgUsW5c=",
+      "System.Runtime.wasm": "sha256-R5lOUHFTdeAtvgtEkAEJeyK1Dgl+CDYYdR1zZy7Xu54=",
+      "System.Text.Encodings.Web.wasm": "sha256-8bGWqRgVH+mdpB+8p7f5fWm47T2FwtwPQ17GhM/E1qA=",
+      "System.Text.Json.wasm": "sha256-bhh9Ole+BW2DQ08m+pMizu1UturyZ8pTe3mkZnts7dg=",
+      "System.Text.RegularExpressions.wasm": "sha256-MbBRB0s4yJ6rXPTl3/kx1C33hRGoZfr53FaxvUd+Cyk=",
+      "System.Threading.wasm": "sha256-MNqp/FezvTrjSPHHDSLgnUDkIFRy7VjJNQY0U0WrnE8=",
+      "System.wasm": "sha256-rJDiJLn9vFaPuc+koNsD2sHOPKsWg6PhywVlVUHLN/A="
+    }
+  },
+  "cacheBootResources": true,
+  "debugLevel": 0,
+  "linkerEnabled": true,
+  "appsettings": [
+    "../appsettings.json"
+  ],
+  "globalizationMode": "sharded",
+  "extensions": {
+    "blazor": {}
+  }
+}
